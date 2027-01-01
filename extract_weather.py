@@ -13,7 +13,7 @@ try:
         "latitude" : -19.9167,
         "longitude" : -43.9345,
         "start_date" : "2026-01-01",
-        "end_date" : "2026-06-30",
+        "end_date" : "2026-12-31",
         
         "daily" : "temperature_2m_mean,temperature_2m_min,rain_sum,temperature_2m_max,precipitation_sum,weather_code",
         

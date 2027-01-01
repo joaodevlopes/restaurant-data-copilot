@@ -1,7 +1,7 @@
 import json
 import pandas as pd
 
-caminho = "data/bronze/weather/extracted_at=2026-10-12/run_id=20261012T234054Z/weather.json"
+caminho = "data/bronze/weather/extracted_at=2027-01-01/run_id=20270101T183012Z/weather.json"
 
 # 1.abrir o json 
 
