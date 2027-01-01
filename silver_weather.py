@@ -20,7 +20,13 @@ print("Datas repetidas: ", df["time"].duplicated().sum())
 print("Vazios por coluna: ")
 print(df.isna().sum())
 
-# Ajeitar os nomes das colunas
+if df["time"].duplicated().any():
+    raise ValueError("Tem data repetida no clima")
+
+if df.isna().any().any():
+    raise ValueError("Tem valor vazio no clima")
+
+# 5. Ajeitar os nomes das colunas
 df = df.drop(columns=["precipitation_sum"])
 
 df = df.rename(columns={
