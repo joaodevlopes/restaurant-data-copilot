@@ -1,4 +1,7 @@
 import pandas as pd
+import random
+
+random.seed(42)
 
 restaurantes = [
     {"restaurant_id": 1, "name": "Unidade Savassi", "neighborhood": "Savassi"},
@@ -46,3 +49,25 @@ produtos = [
 df_produtos = pd.DataFrame(produtos)
 df_produtos.to_csv("data/bronze/generated/products.csv", index=False)
 print(df_produtos.shape)
+
+
+clima = pd.read_parquet("data/silver/weather.parquet")
+dias = clima.to_dict("records")
+pedidos = []
+
+for dia in dias:
+    for restaurante in restaurantes:
+        for numero in range(120):
+            canal = random.choices(["presencial", "delivery"], weights=[60,40])[0]
+            
+            pedidos.append({
+                "order_id": len(pedidos) + 1,
+                "date": "2026-01-01",
+                "restaurant_id": restaurante["restaurant_id"],
+                "channel": canal,
+            })
+    
+df_pedidos = pd.DataFrame(pedidos)
+print("Pedidos", df_pedidos.shape)
+print(df_pedidos["restaurant_id"].value_counts())
+
