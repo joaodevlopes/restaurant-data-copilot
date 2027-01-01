@@ -52,22 +52,43 @@ print(df_produtos.shape)
 
 
 clima = pd.read_parquet("data/silver/weather.parquet")
+feriados = pd.read_parquet("data/silver/holidays.parquet")
+datas_feriado = list(feriados["date"])
 dias = clima.to_dict("records")
 pedidos = []
 
 for dia in dias:
+    if dia["rain_mm"] >= 10:
+        pesos = [40,60]
+    else:
+        pesos = [60,40]
+        
+    dia_semana = dia["date"].dayofweek
+
+    if dia_semana == 4 or dia_semana == 5:
+        quantidade = 168
+    elif dia_semana == 0:
+        quantidade = 96
+    else:
+        quantidade = 120
+        
+    if dia["date"] in datas_feriado:
+        quantidade = round(quantidade * 1.25)
+    
     for restaurante in restaurantes:
-        for numero in range(120):
-            canal = random.choices(["presencial", "delivery"], weights=[60,40])[0]
+        for numero in range(quantidade):
+            canal = random.choices(["presencial", "delivery"], weights=pesos)[0]
             
             pedidos.append({
                 "order_id": len(pedidos) + 1,
-                "date": "2026-01-01",
+                "date": dia["date"],
                 "restaurant_id": restaurante["restaurant_id"],
                 "channel": canal,
             })
     
 df_pedidos = pd.DataFrame(pedidos)
 print("Pedidos", df_pedidos.shape)
-print(df_pedidos["restaurant_id"].value_counts())
+print(df_pedidos["channel"].value_counts(normalize=True))
+print("De", df_pedidos["date"].min(), "até", df_pedidos["date"].max())
 
+df_pedidos.to_csv("data/bronze/generated/orders.csv", index=False)
