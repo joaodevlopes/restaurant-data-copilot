@@ -55,22 +55,30 @@ clima = pd.read_parquet("data/silver/weather.parquet")
 feriados = pd.read_parquet("data/silver/holidays.parquet")
 datas_feriado = list(feriados["date"])
 dias = clima.to_dict("records")
-pedidos = []
 
-for dia in dias:
-    if dia["rain_mm"] >= 10:
-        pesos = [40,60]
-    else:
-        pesos = [60,40]
-        
-    dia_semana = dia["date"].dayofweek
+CHUVA_FORTE_MM = 10
+PEDIDOS_DIA_NORMAL = 120
 
+def chance_por_canal(chuva_mm):
+    if chuva_mm >=CHUVA_FORTE_MM:
+        return[40,60]
+    return [60,40]
+
+def quantidade_de_pedidos(date):
+    dia_semana = date.dayofweek
     if dia_semana == 4 or dia_semana == 5:
         quantidade = 168
     elif dia_semana == 0:
         quantidade = 96
     else:
         quantidade = 120
+    return quantidade
+        
+pedidos = []
+
+for dia in dias:
+    pesos = chance_por_canal(dia["rain_mm"])  
+    quantidade = quantidade_de_pedidos(dia["date"])
         
     if dia["date"] in datas_feriado:
         quantidade = round(quantidade * 1.25)
