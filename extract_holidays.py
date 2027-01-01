@@ -6,8 +6,10 @@ from datetime import datetime, timezone
 url = "https://brasilapi.com.br/api/feriados/v1/2026"
 
 try:
-    resposta = requests.get(url, headers = {"User-Agent": "restaurant_data_copilot/0.1(+https://github.com/joaodevlopes/restaurant-data-copilot)"},
-                            timeout= 30
+    resposta = requests.get(url, headers = {
+        "User-Agent": "restaurant_data_copilot/0.1(+https://github.com/joaodevlopes/restaurant-data-copilot)"
+        },
+            timeout= 30
     )
     print(resposta.request.headers)
     resposta.raise_for_status()
